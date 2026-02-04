@@ -1,10 +1,15 @@
 cmake_minimum_required(VERSION 3.14)
 project(LANChess)
 
+# Organize projects into folders in VS
+set_property(GLOBAL PROPERTY USE_FOLDERS ON)
+
 set(CMAKE_CXX_STANDARD 17)
 
 # --- Options ---
-option(BUILD_HEADLESS "Build without Graphics for testing" OFF)
+# Renamed from BUILD_HEADLESS to avoid stale cache issues on user machines
+option(ENABLE_HEADLESS_MODE "Build without Graphics for testing" OFF)
+message(STATUS "ENABLE_HEADLESS_MODE: ${ENABLE_HEADLESS_MODE}")
 
 # --- Dependencies ---
 include(FetchContent)
@@ -19,7 +24,7 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(thc_chess)
 
 # Raylib
-if(NOT BUILD_HEADLESS)
+if(NOT ENABLE_HEADLESS_MODE)
     FetchContent_Declare(
         raylib
         GIT_REPOSITORY https://github.com/raysan5/raylib.git
@@ -42,7 +47,7 @@ set(SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/utils.h
 )
 
-if(NOT BUILD_HEADLESS)
+if(NOT ENABLE_HEADLESS_MODE)
     list(APPEND SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/src/ui.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/src/ui.h
@@ -54,8 +59,11 @@ else()
     list(APPEND SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/ui.h)
 endif()
 
+list(REMOVE_DUPLICATES SOURCES)
+
 # --- Executable ---
 add_executable(LANChess ${SOURCES})
+set_target_properties(LANChess PROPERTIES FOLDER "App")
 
 # --- Linking ---
 
@@ -67,7 +75,7 @@ target_link_libraries(LANChess PRIVATE thc_chess_static)
 
 
 # Raylib Link
-if(NOT BUILD_HEADLESS)
+if(NOT ENABLE_HEADLESS_MODE)
     target_link_libraries(LANChess PRIVATE raylib)
     if(WIN32)
         # Windows specific linking for Raylib
@@ -89,6 +97,11 @@ if(UNIX)
 endif()
 
 # Windows Static Linking flags for the final distribution
-if(WIN32 AND CMAKE_CXX_COMPILER_ID MATCHES "GNU")
-    set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -static -static-libgcc -static-libstdc++")
+if(WIN32)
+    # Prevent conflicts between Windows.h (included via Winsock) and Raylib
+    target_compile_definitions(LANChess PRIVATE WIN32_LEAN_AND_MEAN NOGDI NOUSER)
+
+    if(CMAKE_CXX_COMPILER_ID MATCHES "GNU")
+        set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -static -static-libgcc -static-libstdc++")
+    endif()
 endif()

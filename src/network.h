@@ -4,8 +4,23 @@
 #include <vector>
 
 #ifdef _WIN32
+#define WIN32_LEAN_AND_MEAN
+#define NOGDI
+#define NOUSER
 #include <winsock2.h>
 #include <ws2tcpip.h>
+
+// Undefine Windows macros that conflict with Raylib
+#undef DrawText
+#undef DrawTextA
+#undef DrawTextW
+#undef Rectangle
+#undef CloseWindow
+#undef ShowCursor
+#undef PlaySound
+#undef LoadImage
+#undef DrawTextEx
+
 // Windows specific typedefs
 typedef SOCKET SocketHandle;
 typedef int socklen_t;
