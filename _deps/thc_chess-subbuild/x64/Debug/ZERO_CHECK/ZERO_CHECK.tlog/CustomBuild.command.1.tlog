@@ -1,0 +1,10 @@
+^C:\USERS\OLIVER\DOWNLOADS\JULES_SESSION_6384482071948845549\_DEPS\THC_CHESS-SUBBUILD\CMAKEFILES\0B6C5F0BB574C204BD196FC6786D3132\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/Oliver/Downloads/jules_session_6384482071948845549/_deps/thc_chess-subbuild -BC:/Users/Oliver/Downloads/jules_session_6384482071948845549/_deps/thc_chess-subbuild --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Users/Oliver/Downloads/jules_session_6384482071948845549/_deps/thc_chess-subbuild/thc_chess-populate.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

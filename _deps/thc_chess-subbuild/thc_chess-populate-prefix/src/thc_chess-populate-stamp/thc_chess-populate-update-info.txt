@@ -1,0 +1,7 @@
+# This is a generated file and its contents are an internal implementation detail.
+# The patch step will be re-executed if anything in this file changes.
+# No other meaning or use of this file is supported.
+
+command (connected)=C:/Program Files/CMake/bin/cmake.exe;-Dcan_fetch=YES;-DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE;-P;C:/Users/Oliver/Downloads/jules_session_6384482071948845549/_deps/thc_chess-subbuild/thc_chess-populate-prefix/tmp/thc_chess-populate-gitupdate.cmake
+command (disconnected)=C:/Program Files/CMake/bin/cmake.exe;-Dcan_fetch=NO;-DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE;-P;C:/Users/Oliver/Downloads/jules_session_6384482071948845549/_deps/thc_chess-subbuild/thc_chess-populate-prefix/tmp/thc_chess-populate-gitupdate.cmake
+work_dir=C:/Users/Oliver/Downloads/jules_session_6384482071948845549/_deps/thc_chess-src

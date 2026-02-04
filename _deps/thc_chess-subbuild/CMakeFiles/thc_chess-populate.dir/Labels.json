@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "C:/Users/Oliver/Downloads/jules_session_6384482071948845549/_deps/thc_chess-subbuild/CMakeFiles/thc_chess-populate"
+		},
+		{
+			"file" : "C:/Users/Oliver/Downloads/jules_session_6384482071948845549/_deps/thc_chess-subbuild/CMakeFiles/0b6c5f0bb574c204bd196fc6786d3132/thc_chess-populate.rule"
+		},
+		{
+			"file" : "C:/Users/Oliver/Downloads/jules_session_6384482071948845549/_deps/thc_chess-subbuild/CMakeFiles/6380ecbc0d88c7b91e329978f6dd3552/thc_chess-populate-complete.rule"
+		},
+		{
+			"file" : "C:/Users/Oliver/Downloads/jules_session_6384482071948845549/_deps/thc_chess-subbuild/CMakeFiles/a9554c7c94a38ed1c60a34f8d95098e4/thc_chess-populate-build.rule"
+		},
+		{
+			"file" : "C:/Users/Oliver/Downloads/jules_session_6384482071948845549/_deps/thc_chess-subbuild/CMakeFiles/a9554c7c94a38ed1c60a34f8d95098e4/thc_chess-populate-configure.rule"
+		},
+		{
+			"file" : "C:/Users/Oliver/Downloads/jules_session_6384482071948845549/_deps/thc_chess-subbuild/CMakeFiles/a9554c7c94a38ed1c60a34f8d95098e4/thc_chess-populate-download.rule"
+		},
+		{
+			"file" : "C:/Users/Oliver/Downloads/jules_session_6384482071948845549/_deps/thc_chess-subbuild/CMakeFiles/a9554c7c94a38ed1c60a34f8d95098e4/thc_chess-populate-install.rule"
+		},
+		{
+			"file" : "C:/Users/Oliver/Downloads/jules_session_6384482071948845549/_deps/thc_chess-subbuild/CMakeFiles/a9554c7c94a38ed1c60a34f8d95098e4/thc_chess-populate-mkdir.rule"
+		},
+		{
+			"file" : "C:/Users/Oliver/Downloads/jules_session_6384482071948845549/_deps/thc_chess-subbuild/CMakeFiles/a9554c7c94a38ed1c60a34f8d95098e4/thc_chess-populate-patch.rule"
+		},
+		{
+			"file" : "C:/Users/Oliver/Downloads/jules_session_6384482071948845549/_deps/thc_chess-subbuild/CMakeFiles/a9554c7c94a38ed1c60a34f8d95098e4/thc_chess-populate-test.rule"
+		},
+		{
+			"file" : "C:/Users/Oliver/Downloads/jules_session_6384482071948845549/_deps/thc_chess-subbuild/CMakeFiles/a9554c7c94a38ed1c60a34f8d95098e4/thc_chess-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"thc_chess-populate"
+		],
+		"name" : "thc_chess-populate"
+	}
+}

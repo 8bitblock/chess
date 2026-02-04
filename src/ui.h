@@ -1,0 +1,56 @@
+#pragma once
+#include "game.h"
+#include <string>
+#include <functional>
+
+#ifdef USE_RAYLIB
+#include "raylib.h"
+#else
+// Mock Raylib for headless compile if needed, though ui.cpp won't compile without USE_RAYLIB
+#endif
+
+class UI {
+public:
+    UI(Game& game);
+    void Init();
+    void Update();
+    void Draw();
+
+    enum Screen { MENU, GAME };
+    void SetScreen(Screen s);
+    Screen GetScreen() const { return currentScreen; }
+
+    void SetLobbyCode(const std::string& code);
+    void SetStatusMessage(const std::string& msg);
+    
+    // Callbacks
+    std::function<void()> onHostClick;
+    std::function<void(std::string)> onJoinClick;
+    std::function<void(std::string)> onMoveMade; // "e2e4"
+
+    // Helper to convert mouse to move
+    // void OnMouseClick(int x, int y);
+
+private:
+    Game& game;
+    Screen currentScreen;
+    std::string lobbyCode;
+    std::string statusMessage;
+    
+    // Menu Input
+    std::string inputCode; // Buffer for Join Code
+    
+    // Game Interaction
+    int selectedSquare; // -1 if none
+    bool isFlipped; // If black player, flip board? Maybe later.
+    
+    void DrawMenu();
+    void DrawGame();
+    void DrawBoard();
+    void DrawPiece(char piece, int x, int y, int cellSize);
+    
+    // Colors
+    Color lightSquare;
+    Color darkSquare;
+    Color highlight;
+};

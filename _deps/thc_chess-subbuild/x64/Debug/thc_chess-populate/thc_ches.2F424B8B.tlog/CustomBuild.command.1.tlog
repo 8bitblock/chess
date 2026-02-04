@@ -1,0 +1,154 @@
+^C:\USERS\OLIVER\DOWNLOADS\JULES_SESSION_6384482071948845549\_DEPS\THC_CHESS-SUBBUILD\CMAKEFILES\A9554C7C94A38ED1C60A34F8D95098E4\THC_CHESS-POPULATE-MKDIR.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -Dcfgdir=/Debug -P C:/Users/Oliver/Downloads/jules_session_6384482071948845549/_deps/thc_chess-subbuild/thc_chess-populate-prefix/tmp/thc_chess-populate-mkdirs.cmake
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/Oliver/Downloads/jules_session_6384482071948845549/_deps/thc_chess-subbuild/thc_chess-populate-prefix/src/thc_chess-populate-stamp/Debug/thc_chess-populate-mkdir
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\OLIVER\DOWNLOADS\JULES_SESSION_6384482071948845549\_DEPS\THC_CHESS-SUBBUILD\CMAKEFILES\A9554C7C94A38ED1C60A34F8D95098E4\THC_CHESS-POPULATE-DOWNLOAD.RULE
+setlocal
+cd C:\Users\Oliver\Downloads\jules_session_6384482071948845549\_deps
+if %errorlevel% neq 0 goto :cmEnd
+C:
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE -P C:/Users/Oliver/Downloads/jules_session_6384482071948845549/_deps/thc_chess-subbuild/thc_chess-populate-prefix/tmp/thc_chess-populate-gitclone.cmake
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/Oliver/Downloads/jules_session_6384482071948845549/_deps/thc_chess-subbuild/thc_chess-populate-prefix/src/thc_chess-populate-stamp/Debug/thc_chess-populate-download
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\OLIVER\DOWNLOADS\JULES_SESSION_6384482071948845549\_DEPS\THC_CHESS-SUBBUILD\CMAKEFILES\A9554C7C94A38ED1C60A34F8D95098E4\THC_CHESS-POPULATE-UPDATE.RULE
+setlocal
+cd C:\Users\Oliver\Downloads\jules_session_6384482071948845549\_deps\thc_chess-src
+if %errorlevel% neq 0 goto :cmEnd
+C:
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -Dcan_fetch=YES -DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE -P C:/Users/Oliver/Downloads/jules_session_6384482071948845549/_deps/thc_chess-subbuild/thc_chess-populate-prefix/tmp/thc_chess-populate-gitupdate.cmake
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\OLIVER\DOWNLOADS\JULES_SESSION_6384482071948845549\_DEPS\THC_CHESS-SUBBUILD\CMAKEFILES\A9554C7C94A38ED1C60A34F8D95098E4\THC_CHESS-POPULATE-PATCH.RULE
+setlocal
+cd C:\Users\Oliver\Downloads\jules_session_6384482071948845549\_deps\thc_chess-src
+if %errorlevel% neq 0 goto :cmEnd
+C:
+if %errorlevel% neq 0 goto :cmEnd
+sh -c "sed -i '1i #include <cstdint>' src/ChessPosition.h && sed -i '1i #include <cstdint>' src/ChessDefs.h"
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/Oliver/Downloads/jules_session_6384482071948845549/_deps/thc_chess-subbuild/thc_chess-populate-prefix/src/thc_chess-populate-stamp/Debug/thc_chess-populate-patch
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\OLIVER\DOWNLOADS\JULES_SESSION_6384482071948845549\_DEPS\THC_CHESS-SUBBUILD\CMAKEFILES\A9554C7C94A38ED1C60A34F8D95098E4\THC_CHESS-POPULATE-CONFIGURE.RULE
+setlocal
+cd C:\Users\Oliver\Downloads\jules_session_6384482071948845549\_deps\thc_chess-build
+if %errorlevel% neq 0 goto :cmEnd
+C:
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E echo_append
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/Oliver/Downloads/jules_session_6384482071948845549/_deps/thc_chess-subbuild/thc_chess-populate-prefix/src/thc_chess-populate-stamp/Debug/thc_chess-populate-configure
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\OLIVER\DOWNLOADS\JULES_SESSION_6384482071948845549\_DEPS\THC_CHESS-SUBBUILD\CMAKEFILES\A9554C7C94A38ED1C60A34F8D95098E4\THC_CHESS-POPULATE-BUILD.RULE
+setlocal
+cd C:\Users\Oliver\Downloads\jules_session_6384482071948845549\_deps\thc_chess-build
+if %errorlevel% neq 0 goto :cmEnd
+C:
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E echo_append
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/Oliver/Downloads/jules_session_6384482071948845549/_deps/thc_chess-subbuild/thc_chess-populate-prefix/src/thc_chess-populate-stamp/Debug/thc_chess-populate-build
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\OLIVER\DOWNLOADS\JULES_SESSION_6384482071948845549\_DEPS\THC_CHESS-SUBBUILD\CMAKEFILES\A9554C7C94A38ED1C60A34F8D95098E4\THC_CHESS-POPULATE-INSTALL.RULE
+setlocal
+cd C:\Users\Oliver\Downloads\jules_session_6384482071948845549\_deps\thc_chess-build
+if %errorlevel% neq 0 goto :cmEnd
+C:
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E echo_append
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/Oliver/Downloads/jules_session_6384482071948845549/_deps/thc_chess-subbuild/thc_chess-populate-prefix/src/thc_chess-populate-stamp/Debug/thc_chess-populate-install
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\OLIVER\DOWNLOADS\JULES_SESSION_6384482071948845549\_DEPS\THC_CHESS-SUBBUILD\CMAKEFILES\A9554C7C94A38ED1C60A34F8D95098E4\THC_CHESS-POPULATE-TEST.RULE
+setlocal
+cd C:\Users\Oliver\Downloads\jules_session_6384482071948845549\_deps\thc_chess-build
+if %errorlevel% neq 0 goto :cmEnd
+C:
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E echo_append
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/Oliver/Downloads/jules_session_6384482071948845549/_deps/thc_chess-subbuild/thc_chess-populate-prefix/src/thc_chess-populate-stamp/Debug/thc_chess-populate-test
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\OLIVER\DOWNLOADS\JULES_SESSION_6384482071948845549\_DEPS\THC_CHESS-SUBBUILD\CMAKEFILES\6380ECBC0D88C7B91E329978F6DD3552\THC_CHESS-POPULATE-COMPLETE.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -E make_directory C:/Users/Oliver/Downloads/jules_session_6384482071948845549/_deps/thc_chess-subbuild/CMakeFiles/Debug
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/Oliver/Downloads/jules_session_6384482071948845549/_deps/thc_chess-subbuild/CMakeFiles/Debug/thc_chess-populate-complete
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/Oliver/Downloads/jules_session_6384482071948845549/_deps/thc_chess-subbuild/thc_chess-populate-prefix/src/thc_chess-populate-stamp/Debug/thc_chess-populate-done
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\OLIVER\DOWNLOADS\JULES_SESSION_6384482071948845549\_DEPS\THC_CHESS-SUBBUILD\CMAKEFILES\0B6C5F0BB574C204BD196FC6786D3132\THC_CHESS-POPULATE.RULE
+setlocal
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\OLIVER\DOWNLOADS\JULES_SESSION_6384482071948845549\_DEPS\THC_CHESS-SUBBUILD\CMAKELISTS.TXT
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/Oliver/Downloads/jules_session_6384482071948845549/_deps/thc_chess-subbuild -BC:/Users/Oliver/Downloads/jules_session_6384482071948845549/_deps/thc_chess-subbuild --check-stamp-file C:/Users/Oliver/Downloads/jules_session_6384482071948845549/_deps/thc_chess-subbuild/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
