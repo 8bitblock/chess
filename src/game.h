@@ -36,6 +36,13 @@ public:
     // For UI Highlighting
     std::string GetFen() const;
 
+    const std::vector<std::string>& GetMoveHistory() const { return moveHistory; }
+
+    // Returns a string of characters representing captured pieces
+    // if whiteCaptured is true, returns pieces White has captured (i.e. Black pieces off the board)
+    std::string GetCapturedPieces(bool whiteCaptured) const;
+
 private:
     thc::ChessRules cr;
+    std::vector<std::string> moveHistory;
 };
