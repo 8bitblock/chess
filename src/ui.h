@@ -1,4 +1,10 @@
 #pragma once
+#ifdef _WIN32
+#define WIN32_LEAN_AND_MEAN
+#define NOGDI
+#define NOUSER
+#endif
+
 #include "game.h"
 #include <string>
 #include <functional>
@@ -6,7 +12,8 @@
 #ifdef USE_RAYLIB
 #include "raylib.h"
 #else
-// Mock Raylib for headless compile if needed, though ui.cpp won't compile without USE_RAYLIB
+// Mock Raylib for headless compile if needed
+struct Color { unsigned char r, g, b, a; };
 #endif
 
 class UI {

@@ -1,12 +1,21 @@
+#ifdef _WIN32
+#define WIN32_LEAN_AND_MEAN
+#define NOGDI
+#define NOUSER
+#endif
+
+// Force USE_RAYLIB since this file is only compiled in GUI mode
+#ifndef USE_RAYLIB
+#define USE_RAYLIB
+#endif
+
 #include "ui.h"
 #include <iostream>
 
-#ifdef USE_RAYLIB
-
 UI::UI(Game& g) : game(g), currentScreen(MENU), selectedSquare(-1) {
-    lightSquare = (Color){ 240, 217, 181, 255 };
-    darkSquare = (Color){ 181, 136, 99, 255 };
-    highlight = (Color){ 255, 255, 0, 100 };
+    lightSquare = Color{ 240, 217, 181, 255 };
+    darkSquare = Color{ 181, 136, 99, 255 };
+    highlight = Color{ 255, 255, 0, 100 };
 }
 
 void UI::Init() {
@@ -43,11 +52,11 @@ void UI::Update() {
         if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON)) {
             // Check buttons
             // Host Button
-            if (CheckCollisionPointRec(mouse, (Rectangle){ 100, 100, 200, 50 })) {
+            if (CheckCollisionPointRec(mouse, Rectangle{ 100, 100, 200, 50 })) {
                 if (onHostClick) onHostClick();
             }
             // Join Button
-            if (CheckCollisionPointRec(mouse, (Rectangle){ 100, 300, 200, 50 })) {
+            if (CheckCollisionPointRec(mouse, Rectangle{ 100, 300, 200, 50 })) {
                 if (onJoinClick) onJoinClick(inputCode);
             }
         }
@@ -214,12 +223,12 @@ void UI::DrawPiece(char piece, int x, int y, int size) {
     }
     else if (type == 'N') {
         // Knight
-         DrawTriangle((Vector2){(float)cx - s/4, (float)cy + s/4},
-                         (Vector2){(float)cx + s/4, (float)cy + s/4},
-                         (Vector2){(float)cx, (float)cy - s/2}, color);
-         DrawTriangleLines((Vector2){(float)cx - s/4, (float)cy + s/4},
-                         (Vector2){(float)cx + s/4, (float)cy + s/4},
-                         (Vector2){(float)cx, (float)cy - s/2}, stroke);
+         DrawTriangle(Vector2{(float)cx - s/4, (float)cy + s/4},
+                         Vector2{(float)cx + s/4, (float)cy + s/4},
+                         Vector2{(float)cx, (float)cy - s/2}, color);
+         DrawTriangleLines(Vector2{(float)cx - s/4, (float)cy + s/4},
+                         Vector2{(float)cx + s/4, (float)cy + s/4},
+                         Vector2{(float)cx, (float)cy - s/2}, stroke);
     }
     else if (type == 'B') {
         // Bishop
@@ -244,5 +253,3 @@ void UI::DrawPiece(char piece, int x, int y, int size) {
     char buf[2] = {type, 0};
     DrawText(buf, cx - 5, cy - 10, 20, stroke);
 }
-
-#endif

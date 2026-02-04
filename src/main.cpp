@@ -1,3 +1,9 @@
+#ifdef _WIN32
+#define WIN32_LEAN_AND_MEAN
+#define NOGDI
+#define NOUSER
+#endif
+
 #include <iostream>
 #include <thread>
 #include <chrono>
@@ -125,22 +131,44 @@ void RunNetworkLocal() {
 }
 
 int main(int argc, char* argv[]) {
-    if (argc > 1) {
-        std::string mode = argv[1];
-        if (mode == "--host") { RunNetworkHost(); return 0; }
-        if (mode == "--join") { RunNetworkJoin(argv[2]); return 0; }
-        if (mode == "--local") { RunNetworkLocal(); return 0; }
-        if (mode == "--logic") { RunHeadlessTest(); return 0; }
-    }
+    try {
+        if (argc > 1) {
+            std::string mode = argv[1];
+            if (mode == "--host") { RunNetworkHost(); return 0; }
+            if (mode == "--join") { RunNetworkJoin(argv[2]); return 0; }
+            if (mode == "--local") { RunNetworkLocal(); return 0; }
+            if (mode == "--logic") { RunHeadlessTest(); return 0; }
+        }
 
+        std::cout << "Starting LAN Chess..." << std::endl;
 #ifdef HEADLESS
-    RunHeadlessTest();
+        std::cout << "Mode: HEADLESS (Explicitly defined)" << std::endl;
+        RunHeadlessTest();
 #else
     #ifdef USE_RAYLIB
-    RunGame();
+        std::cout << "Mode: GUI (Raylib)" << std::endl;
+        RunGame();
     #else
-    RunHeadlessTest();
+        std::cout << "Mode: HEADLESS (Fallback - USE_RAYLIB not defined)" << std::endl;
+        std::cout << "Verify that Raylib was fetched and built correctly in CMake." << std::endl;
+        RunHeadlessTest();
     #endif
 #endif
+    } catch (const std::exception& e) {
+        std::cerr << "Fatal Error: " << e.what() << std::endl;
+        std::cout << "Press Enter to exit...";
+        std::cin.get();
+        return 1;
+    } catch (...) {
+        std::cerr << "Unknown Fatal Error occurred." << std::endl;
+        std::cout << "Press Enter to exit...";
+        std::cin.get();
+        return 1;
+    }
+
+    // Pause before closing to allow reading logs/output
+    std::cout << "Application finished. Press Enter to exit..." << std::endl;
+    std::cin.get();
+
     return 0;
 }
