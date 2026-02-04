@@ -6,7 +6,8 @@
 #ifdef USE_RAYLIB
 #include "raylib.h"
 #else
-// Mock Raylib for headless compile if needed, though ui.cpp won't compile without USE_RAYLIB
+// Mock Raylib for headless compile if needed
+struct Color { unsigned char r, g, b, a; };
 #endif
 
 class UI {
