@@ -1,4 +1,5 @@
 #include "game.h"
+#include <map>
 
 Game::Game() {
     Init();
@@ -10,6 +11,7 @@ void Game::Init() {
 
 void Game::Reset() {
     cr.Forsyth("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1");
+    moveHistory.clear();
 }
 
 bool Game::ApplyMove(const std::string& lanMove) {
@@ -35,9 +37,43 @@ bool Game::ApplyMove(const thc::Move& move) {
     
     if (found) {
         cr.PlayMove(move);
+        thc::Move m = move;
+        moveHistory.push_back(m.TerseOut());
         return true;
     }
     return false;
+}
+
+std::string Game::GetCapturedPieces(bool whiteCaptured) const {
+    // Counts of initial pieces
+    // White: P:8, R:2, N:2, B:2, Q:1, K:1
+    // Black: p:8, r:2, n:2, b:2, q:1, k:1
+
+    std::map<char, int> initial;
+    if (whiteCaptured) {
+        // We want to know what Black pieces are missing (Captured by White)
+        initial = { {'p', 8}, {'r', 2}, {'n', 2}, {'b', 2}, {'q', 1}, {'k', 1} };
+    } else {
+        // We want to know what White pieces are missing (Captured by Black)
+        initial = { {'P', 8}, {'R', 2}, {'N', 2}, {'B', 2}, {'Q', 1}, {'K', 1} };
+    }
+
+    std::map<char, int> current;
+    for (int i = 0; i < 64; i++) {
+        char p = cr.squares[i];
+        if (p != ' ' && p != '.') {
+            current[p]++;
+        }
+    }
+
+    std::string captured = "";
+    for (auto const& [piece, count] : initial) {
+        int missing = count - current[piece];
+        for (int i = 0; i < missing; i++) {
+            captured += piece;
+        }
+    }
+    return captured;
 }
 
 std::vector<thc::Move> Game::GetLegalMoves() {

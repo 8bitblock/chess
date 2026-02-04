@@ -29,6 +29,7 @@ public:
 
     void SetLobbyCode(const std::string& code);
     void SetStatusMessage(const std::string& msg);
+    void SetLocalPlayerWhite(bool isWhite);
     
     // Callbacks
     std::function<void()> onHostClick;
@@ -44,20 +45,37 @@ private:
     std::string lobbyCode;
     std::string statusMessage;
     
+    // Local Player State
+    bool isLocalWhite;
+
     // Menu Input
     std::string inputCode; // Buffer for Join Code
     
     // Game Interaction
     int selectedSquare; // -1 if none
-    bool isFlipped; // If black player, flip board? Maybe later.
+    bool isFlipped; // Derived from isLocalWhite usually
     
     void DrawMenu();
     void DrawGame();
     void DrawBoard();
+    void DrawSidebar(int x, int y, int w, int h);
     void DrawPiece(char piece, int x, int y, int cellSize);
     
-    // Colors
-    Color lightSquare;
-    Color darkSquare;
-    Color highlight;
+    struct Theme {
+        std::string name;
+        Color background;
+        Color lightSquare;
+        Color darkSquare;
+        Color highlight;
+        Color sidebarBg;
+        Color text;
+    };
+
+    std::vector<Theme> themes;
+    int currentTheme;
+
+    // Helper to get current theme
+    const Theme& CurTheme() const { return themes[currentTheme]; }
+
+    static const int SIDEBAR_WIDTH = 300;
 };

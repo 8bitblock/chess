@@ -29,6 +29,7 @@ void RunGame() {
         if (net.Host(8888, code)) {
             ui.SetLobbyCode(code);
             ui.SetStatusMessage("Hosting... Code: " + code);
+            ui.SetLocalPlayerWhite(true);
             ui.SetScreen(UI::GAME);
         } else {
             ui.SetStatusMessage("Failed to Host (Port 8888 in use?)");
@@ -45,6 +46,7 @@ void RunGame() {
         
         if (net.Join(code)) {
             ui.SetStatusMessage("Connected!");
+            ui.SetLocalPlayerWhite(false);
             ui.SetScreen(UI::GAME);
             ui.SetLobbyCode(code);
         } else {
