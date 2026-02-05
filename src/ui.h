@@ -8,17 +8,22 @@
 #include "game.h"
 #include <string>
 #include <functional>
+#include <vector>
+#include <map>
 
 #ifdef USE_RAYLIB
 #include "raylib.h"
 #else
 // Mock Raylib for headless compile if needed
 struct Color { unsigned char r, g, b, a; };
+struct Texture2D { unsigned int id; int width; int height; int mipmaps; int format; };
+struct Font { int baseSize; int glyphCount; int glyphPadding; void *texture; void *recs; void *glyphs; };
 #endif
 
 class UI {
 public:
     UI(Game& game);
+    ~UI(); // Added destructor for cleanup
     void Init();
     void Update();
     void Draw();
@@ -55,6 +60,14 @@ private:
     int selectedSquare; // -1 if none
     bool isFlipped; // Derived from isLocalWhite usually
     
+    // Assets
+    std::map<char, Texture2D> pieceTextures;
+    Font customFont;
+    bool assetsLoaded;
+
+    void LoadAssets();
+    void UnloadAssets();
+
     void DrawMenu();
     void DrawGame();
     void DrawBoard();

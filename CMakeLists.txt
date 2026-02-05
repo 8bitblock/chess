@@ -51,6 +51,7 @@ if(NOT ENABLE_HEADLESS_MODE)
     list(APPEND SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/src/ui.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/src/ui.h
+        ${CMAKE_CURRENT_SOURCE_DIR}/src/embedded_assets.h
     )
 else()
     # In headless, we might still want ui.h visible, or not.

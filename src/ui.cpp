@@ -10,9 +10,10 @@
 #endif
 
 #include "ui.h"
+#include "embedded_assets.h" // Include embedded assets
 #include <iostream>
 
-UI::UI(Game& g) : game(g), currentScreen(MENU), selectedSquare(-1), isLocalWhite(true), isFlipped(false), currentTheme(0) {
+UI::UI(Game& g) : game(g), currentScreen(MENU), selectedSquare(-1), isLocalWhite(true), isFlipped(false), currentTheme(0), assetsLoaded(false) {
     // Classic Wood
     themes.push_back({
         "Classic",
@@ -45,6 +46,21 @@ UI::UI(Game& g) : game(g), currentScreen(MENU), selectedSquare(-1), isLocalWhite
         Color{ 230, 245, 230, 255 },
         DARKGREEN
     });
+
+    // Dark Mode
+    themes.push_back({
+        "Dark",
+        Color{ 24, 24, 24, 255 }, // Background: Dark Grey
+        Color{ 110, 110, 110, 255 }, // Light Square: Grey
+        Color{ 60, 60, 60, 255 }, // Dark Square: Darker Grey
+        Color{ 200, 200, 0, 100 }, // Highlight
+        Color{ 45, 45, 45, 255 }, // Sidebar Bg
+        RAYWHITE // Text
+    });
+}
+
+UI::~UI() {
+    UnloadAssets();
 }
 
 void UI::SetLocalPlayerWhite(bool isWhite) {
@@ -53,7 +69,54 @@ void UI::SetLocalPlayerWhite(bool isWhite) {
 }
 
 void UI::Init() {
-    // nothing specific
+    LoadAssets();
+}
+
+void UI::LoadAssets() {
+    if (assetsLoaded) return;
+
+    // Load Font
+    // Using 32 as base size, but can scale
+    customFont = LoadFontFromMemory(".ttf", ASSET_FONT_TTF, ASSET_FONT_TTF_len, 64, 0, 0);
+    // Set texture filter to bilinear for better scaling
+    SetTextureFilter(customFont.texture, TEXTURE_FILTER_BILINEAR);
+
+    // Load Pieces
+    // Helper lambda to load
+    auto LoadPiece = [](const unsigned char* data, int len) {
+        Image img = LoadImageFromMemory(".png", data, len);
+        Texture2D tex = LoadTextureFromImage(img);
+        UnloadImage(img);
+        SetTextureFilter(tex, TEXTURE_FILTER_BILINEAR);
+        return tex;
+    };
+
+    pieceTextures['P'] = LoadPiece(ASSET_PIECE_wP, ASSET_PIECE_wP_len);
+    pieceTextures['N'] = LoadPiece(ASSET_PIECE_wN, ASSET_PIECE_wN_len);
+    pieceTextures['B'] = LoadPiece(ASSET_PIECE_wB, ASSET_PIECE_wB_len);
+    pieceTextures['R'] = LoadPiece(ASSET_PIECE_wR, ASSET_PIECE_wR_len);
+    pieceTextures['Q'] = LoadPiece(ASSET_PIECE_wQ, ASSET_PIECE_wQ_len);
+    pieceTextures['K'] = LoadPiece(ASSET_PIECE_wK, ASSET_PIECE_wK_len);
+
+    pieceTextures['p'] = LoadPiece(ASSET_PIECE_bP, ASSET_PIECE_bP_len);
+    pieceTextures['n'] = LoadPiece(ASSET_PIECE_bN, ASSET_PIECE_bN_len);
+    pieceTextures['b'] = LoadPiece(ASSET_PIECE_bB, ASSET_PIECE_bB_len);
+    pieceTextures['r'] = LoadPiece(ASSET_PIECE_bR, ASSET_PIECE_bR_len);
+    pieceTextures['q'] = LoadPiece(ASSET_PIECE_bQ, ASSET_PIECE_bQ_len);
+    pieceTextures['k'] = LoadPiece(ASSET_PIECE_bK, ASSET_PIECE_bK_len);
+
+    assetsLoaded = true;
+}
+
+void UI::UnloadAssets() {
+    if (!assetsLoaded) return;
+
+    UnloadFont(customFont);
+    for (auto& pair : pieceTextures) {
+        UnloadTexture(pair.second);
+    }
+    pieceTextures.clear();
+    assetsLoaded = false;
 }
 
 void UI::SetScreen(Screen s) {
@@ -187,7 +250,7 @@ void UI::Draw() {
     }
     
     if (!statusMessage.empty()) {
-        DrawText(statusMessage.c_str(), 10, GetScreenHeight() - 30, 20, DARKGRAY);
+        DrawTextEx(customFont, statusMessage.c_str(), Vector2{10, (float)GetScreenHeight() - 30}, 20, 1, DARKGRAY);
     }
     
     EndDrawing();
@@ -197,7 +260,7 @@ void UI::DrawMenu() {
     // Background
     DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), CurTheme().background);
 
-    DrawText("LAN CHESS", 100, 40, 50, CurTheme().text);
+    DrawTextEx(customFont, "LAN CHESS", Vector2{100, 40}, 50, 2, CurTheme().text);
 
     Vector2 mouse = GetMousePosition();
     
@@ -205,19 +268,24 @@ void UI::DrawMenu() {
     Rectangle hostRect = { 100, 120, 200, 60 };
     bool hostHover = CheckCollisionPointRec(mouse, hostRect);
     DrawRectangleRounded(hostRect, 0.3f, 6, hostHover ? SKYBLUE : LIGHTGRAY);
-    DrawText("HOST GAME", 140, 140, 20, hostHover ? WHITE : BLACK);
+
+    // Centering Text
+    Vector2 textSize = MeasureTextEx(customFont, "HOST GAME", 20, 1);
+    DrawTextEx(customFont, "HOST GAME", Vector2{hostRect.x + (hostRect.width - textSize.x)/2, hostRect.y + (hostRect.height - textSize.y)/2}, 20, 1, hostHover ? WHITE : BLACK);
     
     // Input Box
-    DrawText("Enter Code to Join:", 100, 210, 20, CurTheme().text);
+    DrawTextEx(customFont, "Enter Code to Join:", Vector2{100, 210}, 20, 1, CurTheme().text);
     DrawRectangleRounded(Rectangle{ 100, 240, 200, 50 }, 0.2f, 6, RAYWHITE);
     DrawRectangleRoundedLinesEx(Rectangle{ 100, 240, 200, 50 }, 0.2f, 6, 2, CurTheme().text);
-    DrawText(inputCode.c_str(), 115, 255, 20, BLACK);
+    DrawTextEx(customFont, inputCode.c_str(), Vector2{115, 255}, 20, 1, BLACK);
     
     // Join Button
     Rectangle joinRect = { 100, 320, 200, 60 };
     bool joinHover = CheckCollisionPointRec(mouse, joinRect);
     DrawRectangleRounded(joinRect, 0.3f, 6, joinHover ? GREEN : LIGHTGRAY);
-    DrawText("JOIN GAME", 140, 340, 20, joinHover ? WHITE : BLACK);
+
+    textSize = MeasureTextEx(customFont, "JOIN GAME", 20, 1);
+    DrawTextEx(customFont, "JOIN GAME", Vector2{joinRect.x + (joinRect.width - textSize.x)/2, joinRect.y + (joinRect.height - textSize.y)/2}, 20, 1, joinHover ? WHITE : BLACK);
 }
 
 void UI::DrawGame() {
@@ -232,9 +300,9 @@ void UI::DrawGame() {
 
     // Global notifications
     if (game.IsCheckmate()) {
-        DrawText("CHECKMATE!", 300, 10, 40, RED);
+        DrawTextEx(customFont, "CHECKMATE!", Vector2{300, 10}, 40, 2, RED);
     } else if (game.IsCheck()) {
-        DrawText("CHECK!", 300, 10, 40, RED);
+        DrawTextEx(customFont, "CHECK!", Vector2{300, 10}, 40, 2, RED);
     }
 }
 
@@ -246,21 +314,24 @@ void UI::DrawSidebar(int x, int y, int w, int h) {
     int cursorY = y + margin;
 
     // Info
-    DrawText("GAME INFO", x + margin, cursorY, 20, CurTheme().text);
+    DrawTextEx(customFont, "GAME INFO", Vector2{(float)x + margin, (float)cursorY}, 20, 1, CurTheme().text);
     cursorY += 30;
-    if (!lobbyCode.empty()) DrawText(("Code: " + lobbyCode).c_str(), x + margin, cursorY, 20, BLACK);
+    if (!lobbyCode.empty()) DrawTextEx(customFont, ("Code: " + lobbyCode).c_str(), Vector2{(float)x + margin, (float)cursorY}, 20, 1, BLACK);
     cursorY += 30;
-    DrawText(isLocalWhite ? "Role: WHITE" : "Role: BLACK", x + margin, cursorY, 20, CurTheme().text);
+    DrawTextEx(customFont, isLocalWhite ? "Role: WHITE" : "Role: BLACK", Vector2{(float)x + margin, (float)cursorY}, 20, 1, CurTheme().text);
     cursorY += 40;
 
     // Turn
     bool myTurn = (game.IsWhiteTurn() == isLocalWhite);
     DrawRectangleRounded(Rectangle{(float)x + margin, (float)cursorY, (float)w - 2*margin, 40}, 0.3f, 6, myTurn ? GREEN : LIGHTGRAY);
-    DrawText(myTurn ? "YOUR TURN" : "WAITING...", x + margin + 15, cursorY + 10, 20, WHITE);
+
+    const char* turnText = myTurn ? "YOUR TURN" : "WAITING...";
+    Vector2 ts = MeasureTextEx(customFont, turnText, 20, 1);
+    DrawTextEx(customFont, turnText, Vector2{(float)x + margin + (w - 2*margin - ts.x)/2, (float)cursorY + (40 - ts.y)/2}, 20, 1, WHITE);
     cursorY += 60;
 
     // Captured Pieces
-    DrawText("Captured:", x + margin, cursorY, 20, CurTheme().text);
+    DrawTextEx(customFont, "Captured:", Vector2{(float)x + margin, (float)cursorY}, 20, 1, CurTheme().text);
     cursorY += 25;
 
     std::string capByWhite = game.GetCapturedPieces(true); // Black pieces captured by White
@@ -270,7 +341,7 @@ void UI::DrawSidebar(int x, int y, int w, int h) {
     int iconGap = 8;
 
     // Captures by White
-    DrawText("By White:", x + margin, cursorY, 15, CurTheme().text);
+    DrawTextEx(customFont, "By White:", Vector2{(float)x + margin, (float)cursorY}, 15, 1, CurTheme().text);
     cursorY += 20;
     int cx = x + margin;
     for (char p : capByWhite) {
@@ -281,7 +352,7 @@ void UI::DrawSidebar(int x, int y, int w, int h) {
     cursorY += iconSize + 15;
 
     // Captures by Black
-    DrawText("By Black:", x + margin, cursorY, 15, CurTheme().text);
+    DrawTextEx(customFont, "By Black:", Vector2{(float)x + margin, (float)cursorY}, 15, 1, CurTheme().text);
     cursorY += 20;
     cx = x + margin;
     for (char p : capByBlack) {
@@ -292,7 +363,7 @@ void UI::DrawSidebar(int x, int y, int w, int h) {
     cursorY += iconSize + 30;
 
     // Move History
-    DrawText("History (Last 12):", x + margin, cursorY, 20, CurTheme().text);
+    DrawTextEx(customFont, "History (Last 12):", Vector2{(float)x + margin, (float)cursorY}, 20, 1, CurTheme().text);
     cursorY += 25;
     const auto& history = game.GetMoveHistory();
     int startIdx = 0;
@@ -300,14 +371,15 @@ void UI::DrawSidebar(int x, int y, int w, int h) {
 
     for (size_t i = startIdx; i < history.size(); i++) {
         std::string moveStr = std::to_string(i+1) + ". " + history[i];
-        DrawText(moveStr.c_str(), x + margin, cursorY, 20, BLACK);
+        DrawTextEx(customFont, moveStr.c_str(), Vector2{(float)x + margin, (float)cursorY}, 20, 1, BLACK);
         cursorY += 22;
     }
 
     // Theme Button
     DrawRectangleRounded(Rectangle{(float)x + margin, (float)h - 60, (float)w - 2*margin, 40}, 0.3f, 6, LIGHTGRAY);
     std::string themeText = "Theme: " + CurTheme().name;
-    DrawText(themeText.c_str(), x + margin + 10, h - 50, 20, BLACK);
+    ts = MeasureTextEx(customFont, themeText.c_str(), 20, 1);
+    DrawTextEx(customFont, themeText.c_str(), Vector2{(float)x + margin + (w - 2*margin - ts.x)/2, (float)h - 60 + (40 - ts.y)/2}, 20, 1, BLACK);
 }
 
 void UI::DrawBoard() {
@@ -354,94 +426,35 @@ void UI::DrawBoard() {
         // If flipped, Left is 'h', Right is 'a'
         int fIdx = isFlipped ? (7-i) : i;
         char file[] = { (char)('a' + fIdx), '\0' };
-        DrawText(file, offsetX + i*cellSize + cellSize/2 - 5, offsetY + boardSize + 5, 20, BLACK);
+        DrawTextEx(customFont, file, Vector2{(float)offsetX + i*cellSize + cellSize/2 - 5, (float)offsetY + boardSize + 5}, 20, 1, BLACK);
 
         // Vertical Labels (Ranks)
-        // If flipped, Top is '1', Bottom is '8'
-        int rIdx = isFlipped ? i : (7-i); // i=0(Top). Flipped->Rank 0(1). Normal->Rank 7(8).
-        // Wait. Rank 0 is '8'. Rank 7 is '1'.
-        // if Flipped: Top(i=0) -> Rank 1 (index 7).
-        // if Normal: Top(i=0) -> Rank 8 (index 0).
-        // My r calculation: r = isFlipped ? 7-y : y;
-        // i corresponds to y.
-        // r = isFlipped ? 7-i : i.
-        // Label: r=0 -> '8', r=7 -> '1'.
-        // So char = '8' - r.
         int r = isFlipped ? (7-i) : i;
         char rank[] = { (char)('8' - r), '\0' };
 
-        DrawText(rank, offsetX - 20, offsetY + i*cellSize + cellSize/2 - 10, 20, BLACK);
+        DrawTextEx(customFont, rank, Vector2{(float)offsetX - 20, (float)offsetY + i*cellSize + cellSize/2 - 10}, 20, 1, BLACK);
     }
 }
 
 void UI::DrawPiece(char piece, int x, int y, int size) {
-    bool white = (piece >= 'A' && piece <= 'Z');
-    char type = white ? piece : (piece - 'a' + 'A');
-    Color color = white ? RAYWHITE : BLACK;
-    Color stroke = white ? BLACK : RAYWHITE;
-    
-    int cx = x + size/2;
-    int cy = y + size/2;
-    float s = (float)size;
+    if (!assetsLoaded) return;
 
-    // Nicer Rounded Shapes - Refined for better look
-    
-    float lineThick = 2.0f;
+    auto it = pieceTextures.find(piece);
+    if (it != pieceTextures.end()) {
+        Texture2D& tex = it->second;
+        // Draw centered in cell
+        Rectangle src = { 0, 0, (float)tex.width, (float)tex.height };
+        Rectangle dest = { (float)x, (float)y, (float)size, (float)size };
+        // Small padding
+        float padding = size * 0.05f;
+        dest.x += padding;
+        dest.y += padding;
+        dest.width -= padding * 2;
+        dest.height -= padding * 2;
 
-    if (type == 'P') { // Pawn
-        // Head
-        DrawCircle(cx, cy - s*0.15f, s*0.12f, color);
-        DrawCircleLines(cx, cy - s*0.15f, s*0.12f, stroke);
-        // Body (Triangle)
-        Vector2 v1 = {(float)cx, (float)cy - s*0.15f};
-        Vector2 v2 = {(float)cx - s*0.15f, (float)cy + s*0.35f};
-        Vector2 v3 = {(float)cx + s*0.15f, (float)cy + s*0.35f};
-        DrawTriangle(v2, v3, v1, color);
-        DrawLineEx(v1, v2, lineThick, stroke);
-        DrawLineEx(v2, v3, lineThick, stroke);
-        DrawLineEx(v3, v1, lineThick, stroke);
-    }
-    else if (type == 'R') { // Rook
-        // Top
-        DrawRectangleRounded(Rectangle{(float)cx - s*0.2f, (float)cy - s*0.3f, s*0.4f, s*0.2f}, 0.2f, 4, color);
-        DrawRectangleRoundedLinesEx(Rectangle{(float)cx - s*0.2f, (float)cy - s*0.3f, s*0.4f, s*0.2f}, 0.2f, 4, lineThick, stroke);
-        // Base
-        DrawRectangleRounded(Rectangle{(float)cx - s*0.2f, (float)cy - s*0.1f, s*0.4f, s*0.4f}, 0.2f, 4, color);
-        DrawRectangleRoundedLinesEx(Rectangle{(float)cx - s*0.2f, (float)cy - s*0.1f, s*0.4f, s*0.4f}, 0.2f, 4, lineThick, stroke);
-    }
-    else if (type == 'N') { // Knight
-         // Head (Circle/Oval ish)
-         DrawCircle(cx - s*0.05f, cy - s*0.1f, s*0.18f, color);
-         DrawCircleLines(cx - s*0.05f, cy - s*0.1f, s*0.18f, stroke);
-         // Neck/Base
-         DrawRectangleRounded(Rectangle{(float)cx - s*0.2f, (float)cy, s*0.4f, s*0.3f}, 0.4f, 4, color);
-         DrawRectangleRoundedLinesEx(Rectangle{(float)cx - s*0.2f, (float)cy, s*0.4f, s*0.3f}, 0.4f, 4, lineThick, stroke);
-    }
-    else if (type == 'B') { // Bishop
-        // Body (Oval-ish by using high rounded rect)
-        DrawRectangleRounded(Rectangle{(float)cx - s*0.15f, (float)cy - s*0.2f, s*0.3f, s*0.5f}, 0.8f, 6, color);
-        DrawRectangleRoundedLinesEx(Rectangle{(float)cx - s*0.15f, (float)cy - s*0.2f, s*0.3f, s*0.5f}, 0.8f, 6, lineThick, stroke);
-        // Top Circle
-        DrawCircle(cx, cy - s*0.25f, s*0.1f, color);
-        DrawCircleLines(cx, cy - s*0.25f, s*0.1f, stroke);
-        // Cross line
-        DrawLineEx(Vector2{(float)cx - s*0.1f, (float)cy}, Vector2{(float)cx + s*0.1f, (float)cy}, lineThick, stroke);
-    }
-    else if (type == 'Q') { // Queen
-        // Crown
-        DrawCircle(cx, cy - s*0.1f, s*0.35f, color);
-        DrawCircleLines(cx, cy - s*0.1f, s*0.35f, stroke);
-        // Inner detail
-        DrawCircle(cx, cy - s*0.1f, s*0.15f, stroke);
-        // Base decoration
-        DrawRectangle((int)(cx - s*0.2f), (int)(cy + s*0.25f), (int)(s*0.4f), (int)(s*0.1f), stroke);
-    }
-    else if (type == 'K') { // King
-        // Body
-        DrawRectangleRounded(Rectangle{(float)cx - s*0.2f, (float)cy - s*0.2f, s*0.4f, s*0.5f}, 0.3f, 4, color);
-        DrawRectangleRoundedLinesEx(Rectangle{(float)cx - s*0.2f, (float)cy - s*0.2f, s*0.4f, s*0.5f}, 0.3f, 4, lineThick, stroke);
-        // Cross
-        DrawLineEx(Vector2{(float)cx, (float)cy - s*0.4f}, Vector2{(float)cx, (float)cy - s*0.2f}, lineThick, stroke);
-        DrawLineEx(Vector2{(float)cx - s*0.1f, (float)cy - s*0.3f}, Vector2{(float)cx + s*0.1f, (float)cy - s*0.3f}, lineThick, stroke);
+        DrawTexturePro(tex, src, dest, Vector2{0,0}, 0.0f, WHITE);
+    } else {
+        // Fallback if texture missing
+        DrawTextEx(customFont, "?", Vector2{(float)x + size/3, (float)y + size/4}, 40, 1, RED);
     }
 }
