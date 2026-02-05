@@ -21,6 +21,7 @@ void RunGame() {
     
     Game game;
     UI ui(game);
+    ui.Init(); // Initialize UI (load assets)
     NetworkManager net;
     
     ui.onHostClick = [&]() {
